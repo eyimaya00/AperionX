@@ -199,9 +199,20 @@ function attachYarisma(app, server) {
       socket.emit('questions:list', game.questions);
     });
 
+    function resetGame() {
+      stopTimer();
+      game.status = 'lobby';
+      game.currentQuestionIndex = -1;
+      game.currentAnswers = new Map();
+      game.players.forEach(p => { p.score = 0; p.streak = 0; p.answers = []; });
+      io.emit('game:reset');
+      io.emit('state:update', broadcastState());
+      io.to('admin').emit('player:list', getPlayersArray());
+    }
+
     socket.on('player:join', (data, cb) => {
       if (!data || !data.name || !data.name.trim()) return cb && cb({ success: false, error: 'Isim gerekli' });
-      if (game.status === 'finished') return cb && cb({ success: false, error: 'Yarisma sona erdi' });
+      if (game.status === 'finished') resetGame();
 
       const name = data.name.trim().substring(0, 20);
       for (const [id, p] of game.players) {
@@ -280,14 +291,7 @@ function attachYarisma(app, server) {
     });
 
     socket.on('admin:reset', () => {
-      stopTimer();
-      game.status = 'lobby';
-      game.currentQuestionIndex = -1;
-      game.currentAnswers = new Map();
-      game.players.forEach(p => { p.score = 0; p.streak = 0; p.answers = []; });
-      io.emit('game:reset');
-      io.emit('state:update', broadcastState());
-      io.to('admin').emit('player:list', getPlayersArray());
+      resetGame();
     });
 
     socket.on('admin:set-time', (data) => {
