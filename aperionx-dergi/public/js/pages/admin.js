@@ -89,7 +89,7 @@ async function library(panel) {
       h('h3', null, m.title, h('span', { class: `badge ${m.published ? 'live' : ''}` }, m.published ? 'Yayında' : 'Taslak')),
       h('p', null, `${issueLine(m)}. ${m.pageCount} sayfa, ${formatSize(m.pdfSize)}`)),
     h('div', { class: 'actions' },
-      h('a', { class: 'btn ghost small', href: `/dergi/${m.slug}` }, 'Görüntüle'),
+      h('a', { class: 'btn ghost small', href: `${window.__BASE__ || ''}/oku/${m.slug}` }, 'Görüntüle'),
       h('button', { type: 'button', class: 'btn ghost small', onClick: () => magazineForm(m, reload) }, 'Düzenle'),
       h('button', { type: 'button', class: 'btn ghost small', onClick: (e) => act(e.target, () => {
         const data = new FormData();

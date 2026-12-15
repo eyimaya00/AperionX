@@ -1,7 +1,7 @@
 import { api } from '../api.js';
 import { h, issueLine, formatDate } from '../ui.js';
 
-const href = (m) => `/dergi/${m.slug}`;
+const href = (m) => `${window.__BASE__ || ''}/oku/${m.slug}`;
 
 const card = (m) => h('li', { class: 'issue' },
   h('a', { href: href(m) },
