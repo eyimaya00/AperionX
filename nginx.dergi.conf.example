@@ -1,0 +1,16 @@
+# AperionX Dergi ters vekil (nginx) kuralı
+# Mevcut AperionX server {} bloğunun içine ekleyin:
+
+location = /dergi {
+    return 301 /dergi/;
+}
+
+location /dergi/ {
+    proxy_pass http://127.0.0.1:3100;
+    client_max_body_size 160m;
+    proxy_request_buffering off;
+    proxy_buffering off;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header X-Forwarded-For $remote_addr;
+}

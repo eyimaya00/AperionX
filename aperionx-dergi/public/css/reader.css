@@ -1,0 +1,57 @@
+.reader { position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; background: var(--soft); height: 100dvh; }
+:root[data-theme='dark'] .reader { background: #0f172a; }
+.reader-bar { display: flex; align-items: center; gap: .25rem; padding: .4rem .75rem; background: var(--bg); flex: none; }
+.reader-bar.top { border-bottom: 1px solid var(--line); padding-top: max(.4rem, env(safe-area-inset-top)); }
+.reader-bar.bottom { justify-content: center; border-top: 1px solid var(--line); padding-bottom: max(.4rem, env(safe-area-inset-bottom)); }
+.reader-title { flex: 1; min-width: 0; margin-left: .5rem; }
+.reader-title h1 { font-size: 1rem; letter-spacing: -.01em; line-height: 1.3; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.reader-title p { font-size: .8125rem; color: var(--muted); line-height: 1.3; }
+.sep { width: 1px; height: 22px; background: var(--line); margin: 0 .5rem; }
+.pager { display: flex; align-items: center; gap: .4rem; font-size: .875rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pager input { width: 3.2rem; height: 34px; text-align: center; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+.zoom-level { min-width: 3.6rem; height: 36px; border: 0; background: none; cursor: pointer; font-size: .875rem; font-variant-numeric: tabular-nums; border-radius: 8px; }
+.zoom-level:hover { background: var(--soft); }
+
+.stage { position: relative; flex: 1; min-height: 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+.pan { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; transform-origin: 50% 50%; }
+.book-shift { position: relative; transition: transform .55s cubic-bezier(.2, .7, .2, 1); }
+.stage.zoomed { cursor: grab; }
+.stage.zoomed.dragging { cursor: grabbing; }
+.stage.zoomed .book-shift { pointer-events: none; }
+.stf__parent .stf__wrapper { position: relative; width: 100%; height: 100%; }
+.page { background: #fff; overflow: hidden; }
+.page img { width: 100%; height: 100%; object-fit: fill; -webkit-user-drag: none; }
+.page:not(.ready) img { visibility: hidden; }
+.page:not(.ready)::after { content: attr(data-number); position: absolute; inset: 0; display: grid; place-items: center; color: #94a3b8; font-size: 1.25rem; }
+.page.--left::before, .page.--right::before { content: ''; position: absolute; top: 0; bottom: 0; width: 6%; z-index: 1; pointer-events: none; }
+.page.--left::before { right: 0; background: linear-gradient(to left, rgb(0 0 0 / .2), transparent); }
+.page.--right::before { left: 0; background: linear-gradient(to right, rgb(0 0 0 / .2), transparent); }
+.single .page::before { display: none; }
+.stf__block { filter: drop-shadow(0 18px 28px rgb(15 23 42 / .22)); }
+
+.side-arrow { position: absolute; top: 50%; translate: 0 -50%; z-index: 40; width: 52px; height: 52px; background: var(--card); box-shadow: 0 6px 20px -8px rgb(0 0 0 / .4); }
+.side-arrow:disabled { display: none; }
+.side-arrow.prev { left: 1rem; }
+.side-arrow.next { right: 1rem; }
+
+.thumbs { flex: none; display: flex; gap: .75rem; overflow-x: auto; padding: .75rem 1rem; background: var(--bg); border-top: 1px solid var(--line); scrollbar-width: thin; }
+.thumb { flex: none; display: grid; gap: .25rem; justify-items: center; padding: 0; border: 0; background: none; cursor: pointer; font-size: .75rem; color: var(--muted); }
+.thumb span.sheet { display: block; width: 72px; background: #fff; border-radius: 3px; overflow: hidden; outline: 1px solid var(--line); }
+.thumb img { width: 100%; height: 100%; }
+.thumb[aria-current] { color: var(--primary); font-weight: 700; }
+.thumb[aria-current] span.sheet { outline: 3px solid var(--primary); }
+
+.loading { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1rem; z-index: 50; text-align: center; padding: 1.5rem; }
+.loading progress, .upload-progress { width: min(240px, 60vw); height: 4px; accent-color: var(--primary); }
+
+.reader.immersive .reader-bar, .reader.immersive .thumbs { display: none; }
+.exit-immersive { display: none; position: absolute; right: .75rem; top: max(.75rem, env(safe-area-inset-top)); z-index: 45; background: var(--card); }
+.reader.immersive .exit-immersive { display: inline-grid; }
+
+@media (max-width: 760px) {
+  .side-arrow, .sep { display: none; }
+  .reader-bar.bottom { justify-content: space-between; gap: 0; padding-inline: .25rem; }
+  .reader-bar.bottom .icon-btn { width: 40px; }
+  .zoom-level { display: none; }
+  .pager input { width: 2.6rem; }
+}

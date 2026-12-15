@@ -21,5 +21,19 @@ module.exports = {
         cron_restart: "0 3 * * *", // Her gece saat 03:00'te çalıştır
         autorestart: false, // Sadece cron ile çalışsın, sürekli yeniden başlamasın
         watch: false
+    },
+    {
+        name: "AperionX-Dergi",
+        script: "./aperionx-dergi/server/index.js",
+        env: {
+            NODE_ENV: "production",
+            PORT: 3100,
+            BASE_PATH: "/dergi",
+            TRUST_PROXY: "1",
+            DATA_DIR: "./aperionx-dergi/data"
+        },
+        watch: false,
+        instances: 1,
+        exec_mode: "fork"
     }]
 };
