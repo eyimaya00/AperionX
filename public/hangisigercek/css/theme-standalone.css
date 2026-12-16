@@ -1,0 +1,31 @@
+/* Sitenin style.css / main.css değişkenlerinin birebir kopyası.
+   Yalnızca bağımsız çalıştırma içindir; siteye entegre ederken yüklemeyin. */
+:root {
+  --primary-color: #6366f1;
+  --primary-accent: #6366f1;
+  --primary-hover: #4f46e5;
+  --bg-color: #ffffff;
+  --card-bg: #ffffff;
+  --text-color: #1e293b;
+  --logo-color: #1e293b;
+  --nav-text: #1f2937;
+  --comment-bg: #f1f5f9;
+  --nav-hover-bg: #f1f5f9;
+  --comment-border: #cbd5e1;
+  --header-bg: rgba(255, 255, 255, 0.85);
+}
+[data-theme="dark"] {
+  --primary-color: #818cf8;
+  --primary-accent: #818cf8;
+  --primary-hover: #6366f1;
+  --bg-color: #0f172a;
+  --card-bg: #1e293b;
+  --nav-hover-bg: #1e293b;
+  --text-color: #f1f5f9;
+  --logo-color: #f1f5f9;
+  --nav-text: #e5e7eb;
+  --comment-bg: #334155;
+  --comment-border: #475569;
+  --header-bg: rgba(15, 23, 42, 0.85);
+}
+html, body { margin: 0; padding: 0; background: var(--bg-color); }

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hangisi Gerçek? | AperionX Bilim Oyunları</title>
+  <meta name="description" content="İki şaşırtıcı bilgi, yalnızca bir gerçek. AperionX bilim oyunu.">
+  <link rel="icon" type="image/png" href="assets/logos/aperionx-mark.png">
+  <script>
+    /* Tema tercihi sayfa boyanmadan uygulanır (yanıp sönmeyi önler). */
+    try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+
+  <!-- ===== OYUN BAŞLANGICI ===== -->
+  <div class="hg-app" id="hangisi-gercek" lang="tr">
+    <noscript><p style="padding:2rem;text-align:center">Bu oyun için JavaScript gereklidir.</p></noscript>
+  </div>
+  <!-- ===== OYUN SONU ===== -->
+
+  <script>
+    /* Entegrasyon ayarları (ayrıntılar için README.md) */
+    window.HG_CONFIG = {
+      assetBase: 'assets/',
+      homeUrl: 'https://aperionx.com/',
+      shareUrl: 'https://aperionx.com/hangisigercek',
+      themeStorageKey: 'theme',
+      controlsTarget: '',        // örn. '#header-actions' → ikinci header oluşturulmaz
+      stageSize: 5,              // aşama başına soru (30'u tam bölmeli: 5, 6, 10)
+      passCorrect: 3             // aşamayı geçmek için gereken doğru sayısı
+    };
+  </script>
+  <script src="js/logos.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/share.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
