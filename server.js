@@ -2616,6 +2616,14 @@ app.use(express.static(path.join(__dirname, 'public'), { dotfiles: 'allow', setH
 } }));
 app.use(express.static(path.join(__dirname, 'views'), { dotfiles: 'allow', extensions: ['html'], setHeaders: (res, p) => { if (p.endsWith('.html')) { res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate'); res.setHeader('Pragma', 'no-cache'); res.setHeader('Expires', '0'); } } }));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads'), { dotfiles: 'allow', maxAge: '7d' }));
+app.use('/yarenyasin1912', express.static(path.join(__dirname, 'yarenyasin1912'), {
+    index: 'index.html',
+    setHeaders: (res, p) => {
+        if (p.endsWith('.html')) {
+            res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+        }
+    }
+}));
 
 
 
